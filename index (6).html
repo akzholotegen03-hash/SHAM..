@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="SHAM — электроника интернет дүкені">
+<meta name="theme-color" content="#11130f">
+<title>SHAM — интернет дүкені</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <a href="#" id="brandHome" class="brand">SHAM<span>.</span></a>
+  <nav class="nav">
+    <button class="nav-btn active" data-page="welcome" id="navHome">Басты бет</button>
+    <button class="nav-btn" data-page="shop" id="navShop">Дүкен</button>
+    <button class="nav-btn" data-page="settings" id="navSettings">Баптаулар</button>
+  </nav>
+  <div class="actions">
+    <button class="icon-btn" id="themeBtn" aria-label="Theme">☾</button>
+    <button class="btn" id="cartOpen">Себет <span id="cartCount">0</span></button>
+  </div>
+</header>
+
+<main>
+  <section class="page active" id="welcome">
+    <div class="welcome-grid">
+      <div class="welcome-copy">
+        <div class="eyebrow">КУРСТЫҚ ЖҰМЫС</div>
+        <div class="welcome-brandline">SHAM • ИНТЕРНЕТ ДҮКЕНІ</div>
+        <h1>Керегіңнің бәрі осында.</h1>
+        <p>SHAM — күнделікті өмірге арналған заманауи электроника дүкені.</p>
+        <p class="welcome-note">Алыс-беріс — береке, барыс-келіс — мереке!</p>
+        <div class="project-credit"><span>ОРЫНДАҒАН АВТОР</span><b>Өтеген Ақжол</b><small>БКЕ 24.31 тобы · 2026 жыл</small></div>
+      </div>
+      <form class="card form-card" id="profileForm">
+        <div class="form-kicker">ҚОШ КЕЛДІҢІЗ</div>
+        <h2>Профиль ашу</h2>
+        <label>Атыңыз<input id="firstName" required placeholder="Мысалы, Ақжол"></label>
+        <label>Тегіңіз<input id="lastName" required placeholder="Тегіңіз"></label>
+        <label>Телефон нөмірі<input id="phone" type="tel" required placeholder="+7 700 000 00 00"></label>
+        <button class="btn big" type="submit">Дүкенге өту <span>→</span></button>
+        <small class="note">Деректер осы браузерде сақталады.</small>
+      </form>
+    </div>
+  </section>
+
+  <section class="page" id="shop">
+    <div class="eyebrow">SHAM STORE</div>
+    <div class="section-head">
+      <div><h1>Тауарлар каталогы</h1><p>Өзіңе керегін ізде де, себетке қос.</p></div>
+      <div class="count" id="productCount">00</div>
+    </div>
+    <div class="filters">
+      <input id="searchInput" type="search" placeholder="Тауарды іздеу...">
+      <select id="category"></select>
+      <select id="sort"></select>
+    </div>
+    <div class="products" id="products"></div>
+  </section>
+
+  <section class="page" id="settings">
+    <div class="eyebrow">ЖЕКЕ БАПТАУЛАР</div>
+    <h1>Баптаулар</h1>
+    <p class="settings-intro">SHAM дүкенінің көрінісі мен тілін өзіңе ыңғайла.</p>
+    <article class="card settings-card"><h3>Тіл / Язык</h3><p>Сайттың тілін таңда.</p>
+      <select id="language"><option value="kk">Қазақша</option><option value="ru">Русский</option></select></article>
+    <article class="card settings-card"><h3>Түстер режимі</h3><p>Жарық немесе қараңғы көрініс.</p>
+      <button class="btn" id="settingsTheme" type="button">Қараңғы режимге ауысу</button></article>
+    <article class="card settings-card"><h3>Профиль деректері</h3><p id="profileSummary">Әзірге профиль толтырылмаған.</p>
+      <button class="btn ghost" id="editProfile" type="button">Өзгерту</button></article>
+    <button class="back-link" data-page="shop" type="button">← Дүкенге қайту</button>
+  </section>
+
+  <section class="page" id="checkout">
+    <button class="back-link" data-page="shop" type="button">← Дүкенге қайту</button>
+    <div class="eyebrow">ТАПСЫРЫСТЫ РӘСІМДЕУ</div>
+    <div class="section-head"><div><h1>Жеткізу мәліметтері</h1><p>Тауарды жеткізу үшін мекенжайыңды толық жаз.</p></div></div>
+    <div class="checkout-grid">
+      <form class="card" id="checkoutForm">
+        <div class="two"><label>Аты<input id="oFirst" required></label><label>Тегі<input id="oLast" required></label></div>
+        <div class="two"><label>Телефон нөмірі<input id="oPhone" type="tel" required></label><label>Gmail / Email<input id="oEmail" type="email" required></label></div>
+        <div class="verify"><button class="btn ghost" type="button" id="sendCode">Email-ге код жіберу</button>
+          <input id="emailCode" placeholder="6 таңбалы код" inputmode="numeric" maxlength="6"><button class="btn" type="button" id="verifyCode">Растау</button></div>
+        <p class="msg" id="verifyMessage"></p>
+        <div class="two"><label>Қала<input id="oCity" required placeholder="Мысалы, Атырау"></label><label>Пошта индексі<input id="oPostcode" required placeholder="Мысалы, 060000"></label></div>
+        <label>Толық мекенжай<input id="oAddress" required placeholder="Көше, үй, пәтер"></label>
+        <p class="msg" id="orderMessage"></p>
+        <button class="btn big" type="submit">Тапсырысты растау →</button>
+      </form>
+      <aside class="card order-summary"><h3>Сіздің себетіңіз</h3><div id="checkoutItems"></div>
+        <div class="summary-total"><span>Барлығы</span><b id="checkoutTotal">0 ₸</b></div></aside>
+    </div>
+  </section>
+
+  <section class="page" id="history">
+    <div class="eyebrow">SHAM</div>
+    <h1>Тапсырыстар тарихы</h1>
+    <div id="orderHistory"></div>
+  </section>
+</main>
+
+<div class="backdrop" id="backdrop"></div>
+<aside class="drawer" id="cartDrawer">
+  <div class="drawer-head"><h2>Себет</h2><button class="icon-btn" id="cartClose" aria-label="Close">×</button></div>
+  <div class="drawer-body" id="cartItems"></div>
+  <div class="drawer-foot">
+    <div class="summary-total"><span>Жалпы сома</span><b id="cartTotal">0 ₸</b></div>
+    <button class="btn big" id="checkoutBtn">Сатып алу →</button>
+  </div>
+</aside>
+
+<footer><div class="brand small">SHAM<span>.</span></div><div>© 2026 SHAM интернет дүкені</div><button class="link" id="historyBtn">Тапсырыстар тарихы</button></footer>
+<div class="toast" id="toast"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
